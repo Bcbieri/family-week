@@ -193,9 +193,16 @@ ul{list-style:none;margin:0;padding:0;display:flex;gap:.45vw;min-width:0}
 </style>
 </head><body>
 <style>#night{display:none;position:fixed;inset:0;background:#000;z-index:2147483647;cursor:none}html.night,html.night body{background:#000!important}html.night #night{display:block}</style>
-<div id="night"></div>
-<script>/* Night mode: fully black 11pm-7am so the TV doesn't light up the room. */
-(function(){function n(){var h=new Date().getHours();document.documentElement.classList.toggle("night",h>=23||h<7)}n();setInterval(n,30000)})();</script>
+<div id="night"><div id="nightClock" style="position:absolute;left:0;top:0;font-size:4.5vw;font-weight:400;color:#3a3a3a;letter-spacing:.02em;white-space:nowrap;font-variant-numeric:tabular-nums;will-change:transform"></div></div>
+<script>/* Night mode: black 11pm-7am with a dim clock drifting around (no bright light, no burn-in). */
+(function(){var root=document.documentElement,el,x=40,y=40,dx=.0011,dy=.0008,on=false,last=0;
+function txt(){var d=new Date(),h=d.getHours();el.innerHTML=(h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+'<span style="font-size:.4em;margin-left:.2em">'+(h<12?"AM":"PM")+"</span>"}
+function step(t){if(!on)return;var W=innerWidth,H=innerHeight,mx=W-el.offsetWidth,my=H-el.offsetHeight,dt=last?Math.min(t-last,100):16;last=t;
+x+=dx*W*dt/16;y+=dy*W*dt/16;if(x<=0||x>=mx){dx=-dx;x=Math.max(0,Math.min(mx,x))}if(y<=0||y>=my){dy=-dy;y=Math.max(0,Math.min(my,y))}
+el.style.transform="translate("+x+"px,"+y+"px)";requestAnimationFrame(step)}
+function n(){var h=new Date().getHours(),night=h>=23||h<7;root.classList.toggle("night",night);
+if(!el)el=document.getElementById("nightClock");if(night){txt();if(!on){on=true;last=0;requestAnimationFrame(step)}}else on=false}
+n();setInterval(n,10000)})();</script>
 <canvas id="paint" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
