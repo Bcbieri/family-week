@@ -192,6 +192,10 @@ ul{list-style:none;margin:0;padding:0;display:flex;gap:.45vw;min-width:0}
 
 </style>
 </head><body>
+<style>#night{display:none;position:fixed;inset:0;background:#000;z-index:2147483647;cursor:none}html.night,html.night body{background:#000!important}html.night #night{display:block}</style>
+<div id="night"></div>
+<script>/* Night mode: fully black 11pm-7am so the TV doesn't light up the room. */
+(function(){function n(){var h=new Date().getHours();document.documentElement.classList.toggle("night",h>=23||h<7)}n();setInterval(n,30000)})();</script>
 <canvas id="paint" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
@@ -458,7 +462,7 @@ load();
 setInterval(()=>{if(lastCt)render()},30000);
 
 setInterval(load,2*60*1000);
-const VERSION="18";
+const VERSION="19";
 async function checkVersion(){try{const v=(await (await fetch("version.txt?t="+Date.now(),{cache:"no-store"})).text()).trim();if(v&&v!==VERSION)location.replace(location.pathname+"?v="+v)}catch(e){}}
 setInterval(checkVersion,10*60*1000);checkVersion();
 setTimeout(()=>{try{location.reload()}catch(e){}},6*60*60*1000);
